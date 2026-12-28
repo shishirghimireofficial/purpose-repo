@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ask Her Out</title>
+  <title>Yay! You Said Yes 💕</title>
 
   <link rel="stylesheet" href="./style.css" />
 </head>
@@ -18,8 +18,83 @@
         Cat GIF</a>from <a href="https://tenor.com/search/mochi-gifs">Mochi GIFs</a>
     </div>
     <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
     <h1>I knew it! You Love me a lot 😘</h1>
+
+    <div class="tabs-wrapper">
+      <div class="tab-buttons" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="note">💌 Love Note</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="reasons">🌟 Why You</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="date">📅 Next Date</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-note" role="tabpanel">
+        <h2>A Little Note For You ❤️</h2>
+        <p>
+          Thank you for making every single day brighter just by being in it.
+          No matter how busy or crazy life gets, you're always my favorite person,
+          my happiest place, and the best part of my day. Forever yours! 💕
+        </p>
+      </div>
+
+      <div class="tab-panel" id="tab-reasons" role="tabpanel">
+        <h2>Reasons I Adore You ✨</h2>
+        <ul class="reasons-list">
+          <li>😊 Your smile can instantly fix even my worst days.</li>
+          <li>💫 You make the simplest moments feel unforgettable.</li>
+          <li>🤍 Your kindness, warmth, and the way you care.</li>
+          <li>🥰 Just being completely, wonderfully yourself.</li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" id="tab-date" role="tabpanel">
+        <h2>Pick Our Next Date 🥰</h2>
+        <p>Tap one and screenshot it to send me!</p>
+        <div class="date-options">
+          <button class="date-option" type="button" data-choice="Coffee & Long Walk ☕">☕ Coffee &amp; Walk</button>
+          <button class="date-option" type="button" data-choice="Movie Night & Snacks 🎬">🎬 Movie Night</button>
+          <button class="date-option" type="button" data-choice="Dinner & Ice Cream 🍕">🍕 Dinner &amp; Dessert</button>
+          <button class="date-option" type="button" data-choice="Late Night Drive 🌙">🌙 Night Drive</button>
+        </div>
+        <div class="date-result" id="date-result"></div>
+      </div>
+    </div>
+
+    <a class="back-link" href="index.html">Ask me again? 🙈</a>
   </div>
+
+  <script>
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+
+        tabButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        tabPanels.forEach((panel) => panel.classList.remove("active"));
+
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById("tab-" + target).classList.add("active");
+      });
+    });
+
+    const dateOptions = document.querySelectorAll(".date-option");
+    const dateResult = document.getElementById("date-result");
+
+    dateOptions.forEach((option) => {
+      option.addEventListener("click", () => {
+        dateOptions.forEach((o) => o.classList.remove("selected"));
+        option.classList.add("selected");
+        const choice = option.getAttribute("data-choice");
+        dateResult.textContent = "Locked in: " + choice + " — can't wait! 💕";
+      });
+    });
+  </script>
 </body>
 
 </html>
